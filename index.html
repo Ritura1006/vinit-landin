@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Special Offer</title>
+
+    <!-- Meta Pixel Code Start -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1641873637460555');
+    fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none" 
+             src="https://www.facebook.com/tr?id=1641873637460555&ev=PageView&noscript=1"/>
+    </noscript>
+    <!-- Meta Pixel Code End -->
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        p { color: #666; font-size: 18px; }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            font-size: 18px;
+            color: #fff;
+            background-color: #28a745;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome to Our Page</h1>
+        <p>Aapke liye special offer! Niche button par click karein.</p>
+        
+        <!-- Action Button -->
+        <a href="#" id="mainButton" class="btn">Click Here To Continue</a>
+    </div>
+
+    <!-- Anti-Fake Click & Tracking Script -->
+    <script>
+        let pageLoadedTime = Date.now();
+
+        document.getElementById('mainButton').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // 1. Anti-Bot Filter: Page load ke 1.2 second ke andar click karne wale bots block honge
+            let clickTime = Date.now() - pageLoadedTime;
+            if (clickTime < 1200) {
+                console.warn("Fake/Bot Click Detected!");
+                return false;
+            }
+
+            // 2. Real Human Lead Event Tracking
+            if (typeof fbq === 'function') {
+                fbq('track', 'Lead');
+            }
+
+            // 3. Yahan apna Target Link dalein (Jahan user ko bhejna hai)
+            window.location.href = "https://your-target-link.com"; 
+        });
+    </script>
+
+</body>
+</html>
